@@ -56,6 +56,11 @@ public class LaneController : MonoBehaviour
         }
     }
 
+    void OnMouseDown()
+    {
+        HitNote();
+    }
+
     bool CheckNewInputSystemKey()
     {
         if (Keyboard.current == null) return false;

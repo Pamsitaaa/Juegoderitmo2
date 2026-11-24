@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2463836747533059861}
   - component: {fileID: 2028901912719599448}
   - component: {fileID: 7930089780038190312}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: arrows_5
   m_TagString: Note
   m_Icon: {fileID: 0}
@@ -153,7 +153,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Note
   speed: 5
-  moveDirection: {x: 0, y: -1, z: 0}
 --- !u!50 &7930089780038190312
 Rigidbody2D:
   serializedVersion: 5
