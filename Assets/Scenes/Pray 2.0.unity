@@ -2612,6 +2612,8 @@ MonoBehaviour:
   - {fileID: 1933631845}
   - {fileID: 1385081369}
   - {fileID: 1494401798}
+  lanes: []
+  fallbackKeys: 6100000073000000200000006b0000006c000000
   sfxSource: {fileID: 2098182743}
   failSound: {fileID: 8300000, guid: 807c6a4a671297343b0b16f4d10ec2e5, type: 3}
   isRecording: 1

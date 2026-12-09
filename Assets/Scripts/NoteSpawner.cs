@@ -1,6 +1,8 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
+using UnityEngine.InputSystem.Controls;
 
 [System.Serializable]
 public class NoteTiming
@@ -26,6 +28,18 @@ public class NoteSpawner : MonoBehaviour
     public GameObject[] notePrefabs;
     public Transform[] spawnPoints;
 
+    [Header("Teclas / Carriles Configurables")]
+    [Tooltip("Arrastra aquí tus LaneController. Si lo dejas vacío, se usarán Fallback Keys.")]
+    public LaneController[] lanes;
+    public KeyCode[] fallbackKeys = new KeyCode[]
+    {
+        KeyCode.A,
+        KeyCode.S,
+        KeyCode.Space,
+        KeyCode.K,
+        KeyCode.L
+    };
+
     [Header("Referencias de Audio (SFX)")]
     public AudioSource sfxSource;
     public AudioClip failSound;
@@ -43,24 +57,23 @@ public class NoteSpawner : MonoBehaviour
     {
         if (isRecording)
         {
-            if (!songStarted && musicSource.isPlaying)
+            if (!songStarted && musicSource != null && musicSource.isPlaying)
             {
                 songStarted = true;
                 Debug.Log("--- ¡GRABACIÓN INICIADA AL RITMO DE LA MÚSICA! ---");
             }
 
-            if (musicSource.isPlaying)
+            if (musicSource != null && musicSource.isPlaying)
             {
                 DetectRecordingInputs();
             }
         }
         else
         {
-            if (musicSource.isPlaying && nextIndex < songNotes.Count)
+            if (musicSource != null && musicSource.isPlaying && nextIndex < songNotes.Count)
             {
                 float currentSongTime = musicSource.time;
                 float approachTime = 2.0f;
-
                 float targetTimeWithOffset = songNotes[nextIndex].timeInSeconds + globalOffset;
 
                 if (currentSongTime >= (targetTimeWithOffset - approachTime))
@@ -74,17 +87,9 @@ public class NoteSpawner : MonoBehaviour
 
     void DetectRecordingInputs()
     {
-        if (Keyboard.current == null) return;
+        int recordedLane = GetPressedRecordingLane();
 
-        int recordedLane = -1;
-
-        if (Keyboard.current.qKey.wasPressedThisFrame) recordedLane = 0;
-        else if (Keyboard.current.eKey.wasPressedThisFrame) recordedLane = 1;
-        else if (Keyboard.current.spaceKey.wasPressedThisFrame) recordedLane = 2;
-        else if (Keyboard.current.aKey.wasPressedThisFrame) recordedLane = 3;
-        else if (Keyboard.current.dKey.wasPressedThisFrame) recordedLane = 4;
-
-        if (recordedLane != -1)
+        if (recordedLane != -1 && musicSource != null)
         {
             float hitTime = musicSource.time;
             songNotes.Add(new NoteTiming(hitTime, recordedLane));
@@ -95,9 +100,58 @@ public class NoteSpawner : MonoBehaviour
         }
     }
 
+    int GetPressedRecordingLane()
+    {
+        if (lanes != null && lanes.Length > 0)
+        {
+            for (int i = 0; i < lanes.Length; i++)
+            {
+                if (lanes[i] != null && lanes[i].WasLaneKeyPressed())
+                {
+                    return lanes[i].laneIndex;
+                }
+            }
+            return -1;
+        }
+
+        if (fallbackKeys != null)
+        {
+            for (int i = 0; i < fallbackKeys.Length; i++)
+            {
+                if (IsKeyDown(fallbackKeys[i]))
+                {
+                    return i;
+                }
+            }
+        }
+
+        return -1;
+    }
+
+    bool IsKeyDown(KeyCode keyCode)
+    {
+        if (Input.GetKeyDown(keyCode)) return true;
+        if (Keyboard.current == null) return false;
+
+        string keyName = keyCode.ToString();
+        if (keyCode == KeyCode.Space) keyName = "space";
+        else if (keyCode == KeyCode.Return || keyCode == KeyCode.KeypadEnter) keyName = "enter";
+
+        if (Enum.TryParse<Key>(keyName, true, out Key systemKey))
+        {
+            KeyControl control = Keyboard.current[systemKey];
+            if (control != null && control.wasPressedThisFrame)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     void SpawnSpecificNote(int lane)
     {
-        if (spawnPoints == null || notePrefabs == null) return;
+        if (spawnPoints == null || notePrefabs == null || NotePooler.Instance == null) return;
         if (lane < 0 || lane >= spawnPoints.Length || lane >= notePrefabs.Length) return;
 
         Transform targetSpawn = spawnPoints[lane];
@@ -126,7 +180,7 @@ public class NoteSpawner : MonoBehaviour
     // ==========================================
     [Header("Generador Automático por BPM (Pray 2.0)")]
     public float songStartTime = 0f;
-    public float songEndTime = 294f;  // 4 minutos con 54 segundos exactos
+    public float songEndTime = 294f;
 
     [ContextMenu("Generar Patrón Base 135-180 BPM")]
     public void GenerateBpmTestPattern()
@@ -144,15 +198,13 @@ public class NoteSpawner : MonoBehaviour
             laneCycle = (laneCycle + 1) % 5;
             currentTime += beatInterval;
 
-            // Calculamos el progreso porcentual a lo largo de toda la canción de 4:54 min
             float progress = currentTime / songEndTime;
 
-            // Cambios de ritmo escalados proporcionalmente para que cubran toda la duración:
             if (progress > 0.15f && currentBpm < 155f) currentBpm = 155f;
             if (progress > 0.35f && currentBpm < 170f) currentBpm = 170f;
             if (progress > 0.55f && currentBpm < 180f) currentBpm = 180f;
-            if (progress > 0.70f && currentBpm > 170f) currentBpm = 170f; // Bajón de pre-clímax
-            if (progress > 0.85f && currentBpm < 180f) currentBpm = 180f; // Cierre insano a tope
+            if (progress > 0.70f && currentBpm > 170f) currentBpm = 170f;
+            if (progress > 0.85f && currentBpm < 180f) currentBpm = 180f;
         }
 
         Debug.Log($"¡Patrón épico para Pray 2.0 generado con éxito! Total de notas: {songNotes.Count}");

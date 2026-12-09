@@ -1,6 +1,8 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
+using UnityEngine.InputSystem.Controls;
 
 public class LaneController : MonoBehaviour
 {
@@ -11,7 +13,7 @@ public class LaneController : MonoBehaviour
     public int laneIndex;
     public KeyCode pcKey;
 
-    private List<GameObject> notesInZone = new List<GameObject>();
+    private readonly List<GameObject> notesInZone = new List<GameObject>();
     private Vector3 originalScale;
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
@@ -20,6 +22,7 @@ public class LaneController : MonoBehaviour
     {
         originalScale = transform.localScale;
         spriteRenderer = GetComponent<SpriteRenderer>();
+
         if (spriteRenderer != null)
         {
             originalColor = spriteRenderer.color;
@@ -28,7 +31,6 @@ public class LaneController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Limpiamos referencias nulas por si acaso una nota se desactivó en el aire
         notesInZone.RemoveAll(item => item == null || !item.activeInHierarchy);
 
         if (collision.CompareTag("Note") || collision.gameObject.name.Contains("arrows") || collision.gameObject.name.Contains("Square"))
@@ -50,38 +52,49 @@ public class LaneController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(pcKey) || CheckNewInputSystemKey())
+        if (WasLaneKeyPressed())
         {
             HitNote();
         }
+    }
+
+    public bool WasLaneKeyPressed()
+    {
+        return Input.GetKeyDown(pcKey) || CheckNewInputSystemKey();
     }
 
     bool CheckNewInputSystemKey()
     {
         if (Keyboard.current == null) return false;
 
-        if (laneIndex == 0 && Keyboard.current.qKey.wasPressedThisFrame) return true;
-        if (laneIndex == 1 && Keyboard.current.eKey.wasPressedThisFrame) return true;
-        if (laneIndex == 2 && Keyboard.current.spaceKey.wasPressedThisFrame) return true;
-        if (laneIndex == 3 && Keyboard.current.aKey.wasPressedThisFrame) return true;
-        if (laneIndex == 4 && Keyboard.current.dKey.wasPressedThisFrame) return true;
+        string keyName = pcKey.ToString();
+
+        if (pcKey == KeyCode.Space) keyName = "space";
+        else if (pcKey == KeyCode.Return || pcKey == KeyCode.KeypadEnter) keyName = "enter";
+
+        if (Enum.TryParse<Key>(keyName, true, out Key systemKey))
+        {
+            KeyControl control = Keyboard.current[systemKey];
+            if (control != null && control.wasPressedThisFrame)
+            {
+                return true;
+            }
+        }
 
         return false;
     }
 
     void HitNote()
     {
-        // Efecto visual: se hace un poco más grande y cambia a blanco (brillo)
         transform.localScale = originalScale * 1.15f;
+
         if (spriteRenderer != null)
         {
             spriteRenderer.color = Color.white;
         }
 
-        // Limpiamos notas inactivas de la lista por seguridad
         notesInZone.RemoveAll(item => item == null || !item.activeInHierarchy);
 
-        // --- SI SÍ HAY NOTA EN EL CARRIL (ACIERTO) ---
         if (notesInZone.Count > 0)
         {
             GameObject noteToHit = notesInZone[0];
@@ -94,12 +107,9 @@ public class LaneController : MonoBehaviour
                 ScoreManager.Instance.EvaluateHit(distance);
             }
 
-            // --- ¡AQUÍ DISPARAMOS LAS PARTÍCULAS! ---
             if (hitParticlesPrefab != null)
             {
                 GameObject particles = Instantiate(hitParticlesPrefab, transform.position, Quaternion.identity);
-
-                // Lo destruimos rapidísimo (en 0.2 segundos) para que no ocupe memoria ni se quede estorbando
                 Destroy(particles, 0.2f);
             }
 
@@ -109,10 +119,8 @@ public class LaneController : MonoBehaviour
 
     void LateUpdate()
     {
-        // Regresa suavemente a su escala original
         transform.localScale = Vector3.Lerp(transform.localScale, originalScale, Time.deltaTime * 10f);
 
-        // Regresa suavemente a su color original
         if (spriteRenderer != null)
         {
             spriteRenderer.color = Color.Lerp(spriteRenderer.color, originalColor, Time.deltaTime * 10f);
