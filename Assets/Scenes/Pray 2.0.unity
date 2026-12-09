@@ -155,6 +155,10 @@ MonoBehaviour:
   laneIndex: 2
   pcKey: 32
   releaseGraceTime: 0.06
+  targetSpriteRenderer: {fileID: 0}
+  neonPressedSprite: {fileID: 0}
+  neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
+  pressedScaleMultiplier: 1.12
 --- !u!61 &56599483
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -386,6 +390,10 @@ MonoBehaviour:
   laneIndex: 1
   pcKey: 115
   releaseGraceTime: 0.06
+  targetSpriteRenderer: {fileID: 0}
+  neonPressedSprite: {fileID: 0}
+  neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
+  pressedScaleMultiplier: 1.12
 --- !u!61 &205132721
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1339,6 +1347,10 @@ MonoBehaviour:
   laneIndex: 3
   pcKey: 107
   releaseGraceTime: 0.06
+  targetSpriteRenderer: {fileID: 0}
+  neonPressedSprite: {fileID: 0}
+  neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
+  pressedScaleMultiplier: 1.12
 --- !u!61 &984607237
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1874,6 +1886,10 @@ MonoBehaviour:
   laneIndex: 4
   pcKey: 108
   releaseGraceTime: 0.06
+  targetSpriteRenderer: {fileID: 0}
+  neonPressedSprite: {fileID: 0}
+  neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
+  pressedScaleMultiplier: 1.12
 --- !u!61 &1556629619
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2136,6 +2152,10 @@ MonoBehaviour:
   laneIndex: 0
   pcKey: 97
   releaseGraceTime: 0.06
+  targetSpriteRenderer: {fileID: 0}
+  neonPressedSprite: {fileID: 0}
+  neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
+  pressedScaleMultiplier: 1.12
 --- !u!61 &1913009215
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2639,81 +2659,2328 @@ MonoBehaviour:
   isRecording: 0
   minHoldDuration: 0.25
   songNotes:
-  - timeInSeconds: 1.7066439
+  - timeInSeconds: 19.541315
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 20.778662
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 27.839977
+    laneIndex: 1
+    duration: 0.38401413
+  - timeInSeconds: 28.181314
     laneIndex: 0
-    duration: 1.3440136
-  - timeInSeconds: 1.7066439
+    duration: 0.27734756
+  - timeInSeconds: 28.479977
     laneIndex: 4
-    duration: 1.3440136
-  - timeInSeconds: 4.202653
-    laneIndex: 4
-    duration: 1.3866668
-  - timeInSeconds: 4.223991
+    duration: 0.40535164
+  - timeInSeconds: 28.86399
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 29.226645
     laneIndex: 0
-    duration: 1.3866668
-  - timeInSeconds: 6.9333105
+    duration: 0.38401222
+  - timeInSeconds: 29.610657
     laneIndex: 4
-    duration: 1.002676
-  - timeInSeconds: 6.9333105
+    duration: 0.44800568
+  - timeInSeconds: 29.951996
+    laneIndex: 3
+    duration: 0.44798088
+  - timeInSeconds: 30.250658
     laneIndex: 0
-    duration: 1.002676
-  - timeInSeconds: 9.663991
+    duration: 0.42666626
+  - timeInSeconds: 30.570658
     laneIndex: 4
-    duration: 0.78932
-  - timeInSeconds: 9.663991
+    duration: 0
+  - timeInSeconds: 30.677324
+    laneIndex: 3
+    duration: 0.42666626
+  - timeInSeconds: 30.954649
     laneIndex: 0
-    duration: 0.8106575
-  - timeInSeconds: 11.903991
+    duration: 0.46934128
+  - timeInSeconds: 31.402653
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 31.50932
     laneIndex: 4
     duration: 0
-  - timeInSeconds: 12.586644
-    laneIndex: 0
-    duration: 0
-  - timeInSeconds: 13.1839905
-    laneIndex: 4
-    duration: 0
-  - timeInSeconds: 13.887981
-    laneIndex: 0
-    duration: 0
-  - timeInSeconds: 14.485329
-    laneIndex: 4
-    duration: 0
-  - timeInSeconds: 15.25331
-    laneIndex: 0
-    duration: 0
-  - timeInSeconds: 15.9359865
-    laneIndex: 4
-    duration: 0
-  - timeInSeconds: 16.618662
-    laneIndex: 0
-    duration: 0
-  - timeInSeconds: 16.618662
-    laneIndex: 4
-    duration: 0
-  - timeInSeconds: 17.279978
+  - timeInSeconds: 31.637323
     laneIndex: 0
     duration: 0
-  - timeInSeconds: 17.279978
+  - timeInSeconds: 31.786644
     laneIndex: 4
     duration: 0
-  - timeInSeconds: 17.877325
+  - timeInSeconds: 31.957325
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 32.127983
     laneIndex: 0
     duration: 0
-  - timeInSeconds: 17.898663
-    laneIndex: 4
+  - timeInSeconds: 32.277325
+    laneIndex: 3
     duration: 0
-  - timeInSeconds: 18.623991
+  - timeInSeconds: 32.490658
+    laneIndex: 1
+    duration: 0.3413391
+  - timeInSeconds: 32.810658
     laneIndex: 0
     duration: 0
-  - timeInSeconds: 18.645329
-    laneIndex: 4
+  - timeInSeconds: 33.00265
+    laneIndex: 3
+    duration: 0.3200035
+  - timeInSeconds: 33.74932
+    laneIndex: 2
     duration: 0
-  - timeInSeconds: 19.327982
-    laneIndex: 4
-    duration: 0
-  - timeInSeconds: 19.327982
+  - timeInSeconds: 33.258663
+    laneIndex: 1
+    duration: 0.6613159
+  - timeInSeconds: 38.86932
     laneIndex: 0
     duration: 0
+  - timeInSeconds: 39.039978
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 39.21066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 39.317326
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 39.487984
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 39.637325
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 39.786644
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 39.935986
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 40.085327
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 40.46932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 40.618664
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 40.70399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 40.810658
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 41.130657
+    laneIndex: 3
+    duration: 0.44800568
+  - timeInSeconds: 41.258663
+    laneIndex: 4
+    duration: 0.3413124
+  - timeInSeconds: 41.535988
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 41.770657
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 41.898663
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 42.00533
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 42.154648
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 42.32533
+    laneIndex: 1
+    duration: 0.29866028
+  - timeInSeconds: 42.70932
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 42.901314
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 43.02932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 43.199978
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 43.41331
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 43.626644
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 43.626644
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 43.861317
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 44.01066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 44.181316
+    laneIndex: 3
+    duration: 1.0880051
+  - timeInSeconds: 46.314648
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 47.871994
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 49.66399
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 49.813313
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 49.941315
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 49.98399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 50.154648
+    laneIndex: 3
+    duration: 0.25600815
+  - timeInSeconds: 50.346645
+    laneIndex: 1
+    duration: 0.38401413
+  - timeInSeconds: 50.73066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 50.815987
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 50.96533
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 51.199978
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 51.32798
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 51.49866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 51.647984
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 51.839977
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 51.925327
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 51.98932
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 52.202652
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 52.415985
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 52.586643
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 52.970657
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 52.650658
+    laneIndex: 4
+    duration: 0.3413391
+  - timeInSeconds: 52.970657
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 53.162655
+    laneIndex: 0
+    duration: 0.25600815
+  - timeInSeconds: 53.397324
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 53.546642
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 53.717323
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 53.88798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 54.07998
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 54.250656
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 54.442654
+    laneIndex: 1
+    duration: 0.42666626
+  - timeInSeconds: 55.103992
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 54.826645
+    laneIndex: 4
+    duration: 0.44800186
+  - timeInSeconds: 55.125328
+    laneIndex: 1
+    duration: 1.2586632
+  - timeInSeconds: 57.279976
+    laneIndex: 2
+    duration: 0.27734756
+  - timeInSeconds: 60.586643
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 60.735985
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 60.86399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 60.970657
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 61.098663
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 61.26932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 61.397324
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 61.546642
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 61.610657
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 61.759975
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 61.90932
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 62.037323
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 62.186646
+    laneIndex: 4
+    duration: 0.44800186
+  - timeInSeconds: 62.570656
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 62.741314
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 62.86932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 62.911995
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 63.039978
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 63.295986
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 63.53066
+    laneIndex: 0
+    duration: 0.25598526
+  - timeInSeconds: 63.74399
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 63.786644
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 63.999977
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 64.12798
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 64.14932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 64.362656
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 64.38399
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 64.59732
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 64.70399
+    laneIndex: 3
+    duration: 0.25598907
+  - timeInSeconds: 64.95998
+    laneIndex: 0
+    duration: 0.42666626
+  - timeInSeconds: 65.343994
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 65.47199
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 65.663994
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 65.79199
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 65.85599
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 66.06932
+    laneIndex: 0
+    duration: 0.5333328
+  - timeInSeconds: 66.837326
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 68.735985
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 71.146645
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 71.27465
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 71.40266
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 71.530655
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 71.65866
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 71.74399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 71.82932
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 71.91465
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 72.12798
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 72.31998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 72.46932
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 72.63998
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 72.81066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 73.002655
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 73.17331
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 73.343994
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 73.51465
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 73.70664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 73.89866
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 74.04798
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 74.15465
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 74.261314
+    laneIndex: 0
+    duration: 0.3199997
+  - timeInSeconds: 74.559975
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 74.98664
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 74.837326
+    laneIndex: 4
+    duration: 0.29866028
+  - timeInSeconds: 74.94399
+    laneIndex: 3
+    duration: 0.29866028
+  - timeInSeconds: 75.178665
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 75.30664
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 75.455986
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 75.56265
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 75.64798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 75.818665
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 76.01066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 76.074646
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 76.18131
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 76.352
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 76.458664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 76.54399
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 76.672
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 76.672
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 76.88533
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 77.09866
+    laneIndex: 1
+    duration: 0.38398743
+  - timeInSeconds: 82.09066
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 82.41066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 82.51733
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 82.60265
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 82.79465
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 82.94399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 83.02932
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 83.13599
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 83.28533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 83.392
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 83.43465
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 83.66932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 83.69066
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 83.797325
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 83.98932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 84.095985
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 84.20265
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 84.352
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 84.458664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 84.60798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 84.735985
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 84.92798
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 85.11998
+    laneIndex: 4
+    duration: 0.3413391
+  - timeInSeconds: 85.375984
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 85.46132
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 85.61066
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 85.67465
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 85.887985
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 86.07998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 86.186646
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 86.31465
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 86.39998
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 86.506645
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 86.65598
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 86.74132
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 86.911995
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 87.01866
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 87.18932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 87.29599
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 87.50932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 87.67998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 87.871994
+    laneIndex: 0
+    duration: 0.61866
+  - timeInSeconds: 88.55465
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 90.09066
+    laneIndex: 2
+    duration: 0.29866028
+  - timeInSeconds: 93.33331
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 93.43998
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 93.65331
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 93.78132
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 93.82399
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 94.01598
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 94.05866
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 94.31465
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 94.591995
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 94.869316
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 94.911995
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 94.99732
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 95.12533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 95.25331
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 95.38132
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 95.44533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 95.551994
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 95.67998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 95.850655
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 95.99998
+    laneIndex: 4
+    duration: 0.36267853
+  - timeInSeconds: 96.31998
+    laneIndex: 3
+    duration: 0.25601196
+  - timeInSeconds: 96.57599
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 96.83199
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 96.87465
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 97.19465
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 97.15199
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 97.42932
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 97.55733
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 97.685326
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 97.74932
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 97.89866
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 98.09066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 98.239975
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 98.325325
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 98.49599
+    laneIndex: 3
+    duration: 0.38398743
+  - timeInSeconds: 98.79465
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 98.79465
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 98.90131
+    laneIndex: 4
+    duration: 0.25601196
+  - timeInSeconds: 99.30664
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 104.57599
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 104.661316
+    laneIndex: 4
+    duration: 0.25601196
+  - timeInSeconds: 104.89599
+    laneIndex: 0
+    duration: 0.44800568
+  - timeInSeconds: 105.301315
+    laneIndex: 1
+    duration: 0.36267853
+  - timeInSeconds: 106.30399
+    laneIndex: 1
+    duration: 0.61866
+  - timeInSeconds: 107.05066
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 106.858665
+    laneIndex: 0
+    duration: 0.25598145
+  - timeInSeconds: 105.599976
+    laneIndex: 4
+    duration: 1.9413376
+  - timeInSeconds: 107.30664
+    laneIndex: 1
+    duration: 0.5973511
+  - timeInSeconds: 107.98932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 108.074646
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 108.33066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 108.54399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 108.60798
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 108.84265
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 109.055984
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 109.16265
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 109.354645
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 109.546646
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 109.631996
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 109.75998
+    laneIndex: 3
+    duration: 0.6826706
+  - timeInSeconds: 110.271996
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 109.75998
+    laneIndex: 4
+    duration: 0.74666595
+  - timeInSeconds: 110.570656
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 112.19199
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 115.32798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 115.41331
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 115.51997
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 115.66932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 115.75465
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 115.86131
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 115.96798
+    laneIndex: 3
+    duration: 0.25601196
+  - timeInSeconds: 116.22399
+    laneIndex: 0
+    duration: 0.3199997
+  - timeInSeconds: 116.58665
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 116.69331
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 116.79998
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 116.97066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 117.18399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 117.29066
+    laneIndex: 4
+    duration: 0.25598907
+  - timeInSeconds: 117.546646
+    laneIndex: 0
+    duration: 0.3199997
+  - timeInSeconds: 117.82399
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 117.99465
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 118.10132
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 118.22932
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 118.31465
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 118.527985
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 118.65598
+    laneIndex: 4
+    duration: 0.25601196
+  - timeInSeconds: 118.869316
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 119.03998
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 119.10399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 119.25331
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 119.38132
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 119.530655
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 119.74399
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 119.871994
+    laneIndex: 4
+    duration: 0.42666626
+  - timeInSeconds: 120.53331
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 120.63998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 120.21331
+    laneIndex: 3
+    duration: 0.6613388
+  - timeInSeconds: 120.78932
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 120.74664
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 120.87465
+    laneIndex: 2
+    duration: 0.3413391
+  - timeInSeconds: 121.40798
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 121.365326
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 121.38664
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 121.79199
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 121.81331
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 122.261314
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 122.261314
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 122.79465
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 122.94399
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 123.157326
+    laneIndex: 0
+    duration: 0.40532684
+  - timeInSeconds: 123.22131
+    laneIndex: 4
+    duration: 0.5333328
+  - timeInSeconds: 123.86131
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 124.20265
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 124.373314
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 124.52265
+    laneIndex: 0
+    duration: 0.3413391
+  - timeInSeconds: 124.82131
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 124.992
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 125.16265
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 125.41866
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 125.631996
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 125.52533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 125.80265
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 125.75998
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 125.78132
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 126.05866
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 126.14399
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 126.31465
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 126.54932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 126.54932
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 126.847984
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 127.08266
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 127.10399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 127.44533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 127.551994
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 127.59465
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 127.850655
+    laneIndex: 3
+    duration: 0.27732086
+  - timeInSeconds: 128.10664
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 128.40533
+    laneIndex: 0
+    duration: 0.4479828
+  - timeInSeconds: 128.832
+    laneIndex: 3
+    duration: 0.5333252
+  - timeInSeconds: 129.62132
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 129.91998
+    laneIndex: 4
+    duration: 0.3626709
+  - timeInSeconds: 130.21866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 130.34665
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 130.47466
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 130.66664
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 130.73065
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 130.94398
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 131.0933
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 131.96799
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 131.49866
+    laneIndex: 0
+    duration: 0.9173279
+  - timeInSeconds: 158.44266
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 158.74132
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 158.89066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 159.06131
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 159.21066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 159.424
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 159.59465
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 159.72266
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 159.91464
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 160.17065
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 160.10664
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 160.38399
+    laneIndex: 4
+    duration: 0.49066162
+  - timeInSeconds: 160.832
+    laneIndex: 3
+    duration: 0.36264038
+  - timeInSeconds: 161.19464
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 161.30132
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 161.472
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 161.64265
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 161.77066
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 161.89867
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 162.09065
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 162.17598
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 162.41066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 162.51732
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 162.66664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 162.85866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 163.02931
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 163.15732
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 163.19998
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 163.32799
+    laneIndex: 3
+    duration: 0.2559967
+  - timeInSeconds: 163.58398
+    laneIndex: 0
+    duration: 0.32000732
+  - timeInSeconds: 163.90399
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 164.01065
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 164.20265
+    laneIndex: 1
+    duration: 0.32000732
+  - timeInSeconds: 165.97331
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 169.83466
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 169.984
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 170.15465
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 170.34665
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 170.45331
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 170.66664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 170.85866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 171.00798
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 171.11465
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 171.19998
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 171.30664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 171.392
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 171.51997
+    laneIndex: 4
+    duration: 0.40534973
+  - timeInSeconds: 171.83998
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 171.94664
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 172.07465
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 172.22398
+    laneIndex: 3
+    duration: 0.3413391
+  - timeInSeconds: 172.50131
+    laneIndex: 0
+    duration: 0.29866028
+  - timeInSeconds: 172.77866
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 172.94933
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 173.09866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 173.18399
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 173.39732
+    laneIndex: 3
+    duration: 0.25598145
+  - timeInSeconds: 173.6533
+    laneIndex: 0
+    duration: 0.2986908
+  - timeInSeconds: 173.97331
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 174.144
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 174.25066
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 174.44266
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 174.63464
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 174.784
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 174.95465
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 175.10399
+    laneIndex: 1
+    duration: 0.2773285
+  - timeInSeconds: 175.46664
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 175.50932
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 175.67998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 176.93866
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 178.624
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 180.92798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 181.07733
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 181.26932
+    laneIndex: 4
+    duration: 0.3626709
+  - timeInSeconds: 181.61066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 181.82399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 181.93066
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 182.22932
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 182.46399
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 182.69867
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 182.95465
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 182.54932
+    laneIndex: 4
+    duration: 0.59732056
+  - timeInSeconds: 183.08266
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 183.232
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 183.40265
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 183.552
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 183.82932
+    laneIndex: 1
+    duration: 0.2773285
+  - timeInSeconds: 184.17065
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 184.21332
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 184.34131
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 184.44798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 184.42665
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 184.512
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 184.81065
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 184.95998
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 185.02399
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 185.17331
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 185.30132
+    laneIndex: 4
+    duration: 0.3413391
+  - timeInSeconds: 185.68533
+    laneIndex: 0
+    duration: 0.3413086
+  - timeInSeconds: 185.984
+    laneIndex: 1
+    duration: 0.42666626
+  - timeInSeconds: 187.24266
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 189.48265
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 191.53065
+    laneIndex: 1
+    duration: 0.29866028
+  - timeInSeconds: 191.80798
+    laneIndex: 0
+    duration: 0.25601196
+  - timeInSeconds: 192.04265
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 192.192
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 192.34131
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 192.46931
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 192.57599
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 192.72533
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 192.832
+    laneIndex: 3
+    duration: 0.36264038
+  - timeInSeconds: 193.17331
+    laneIndex: 0
+    duration: 0.38401794
+  - timeInSeconds: 193.57866
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 193.68533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 193.81331
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 193.89867
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 193.984
+    laneIndex: 4
+    duration: 0.31999207
+  - timeInSeconds: 194.28265
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 194.45331
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 194.45331
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 194.73065
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 194.77332
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 194.96533
+    laneIndex: 0
+    duration: 0.3413086
+  - timeInSeconds: 195.32799
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 195.456
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 195.54132
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 195.7333
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 195.66933
+    laneIndex: 4
+    duration: 0.34132385
+  - timeInSeconds: 196.05331
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 196.18132
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 196.30933
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 196.47998
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 196.65065
+    laneIndex: 1
+    duration: 0.40533447
+  - timeInSeconds: 196.99199
+    laneIndex: 3
+    duration: 0.68266296
+  - timeInSeconds: 197.16266
+    laneIndex: 0
+    duration: 0.5333252
+  - timeInSeconds: 197.90932
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 198.99733
+    laneIndex: 0
+    duration: 0.6826477
+  - timeInSeconds: 199.424
+    laneIndex: 1
+    duration: 0.3413391
+  - timeInSeconds: 199.67998
+    laneIndex: 3
+    duration: 0.9813385
+  - timeInSeconds: 199.872
+    laneIndex: 0
+    duration: 0.83200073
+  - timeInSeconds: 201.00266
+    laneIndex: 4
+    duration: 0.42666626
+  - timeInSeconds: 201.38664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 201.51465
+    laneIndex: 1
+    duration: 0.3626709
+  - timeInSeconds: 201.79199
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 201.89867
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 202.06932
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 202.23997
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 202.36798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 202.47466
+    laneIndex: 4
+    duration: 0.72532654
+  - timeInSeconds: 203.47733
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 207.232
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 207.25331
+    laneIndex: 0
+    duration: 0.31999207
+  - timeInSeconds: 207.53065
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 207.70131
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 207.89331
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 208.12798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 208.40533
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 208.512
+    laneIndex: 3
+    duration: 0.42666626
+  - timeInSeconds: 208.832
+    laneIndex: 0
+    duration: 0.46931458
+  - timeInSeconds: 209.27998
+    laneIndex: 4
+    duration: 0.31999207
+  - timeInSeconds: 209.55733
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 209.72798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 209.89867
+    laneIndex: 4
+    duration: 0.25598145
+  - timeInSeconds: 210.26132
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 210.38931
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 210.60265
+    laneIndex: 0
+    duration: 0.4480133
+  - timeInSeconds: 210.98665
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 211.13599
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 211.24266
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 211.37065
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 211.51997
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 211.62665
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 211.83998
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 211.92532
+    laneIndex: 4
+    duration: 0.36265564
+  - timeInSeconds: 212.24533
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 212.45866
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 212.45866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 212.56532
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 212.77866
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 212.864
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 212.97066
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 213.09866
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 213.29066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 213.61066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 213.80266
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 213.93066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 214.05865
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 214.12265
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 214.35733
+    laneIndex: 1
+    duration: 0.3413391
+  - timeInSeconds: 214.69867
+    laneIndex: 0
+    duration: 0.29866028
+  - timeInSeconds: 215.01866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 215.18932
+    laneIndex: 3
+    duration: 0.2773285
+  - timeInSeconds: 215.50932
+    laneIndex: 0
+    duration: 0.25601196
+  - timeInSeconds: 215.74399
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 215.91464
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 216.10664
+    laneIndex: 0
+    duration: 0.32000732
+  - timeInSeconds: 216.40533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 216.59732
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 216.72533
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 216.78932
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 216.93866
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 217.08798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 217.25867
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 217.38664
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 217.55733
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 217.57866
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 217.74931
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 217.94131
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 218.02664
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 218.112
+    laneIndex: 3
+    duration: 0.29866028
+  - timeInSeconds: 218.43199
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 218.624
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 218.77332
+    laneIndex: 1
+    duration: 0.7680054
+  - timeInSeconds: 219.69066
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 224.27733
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 224.42665
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 224.63998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 224.78932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 224.95998
+    laneIndex: 4
+    duration: 0.3413391
+  - timeInSeconds: 225.25867
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 225.45065
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 225.57866
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 225.77066
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 225.89867
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 226.112
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 226.23997
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 226.36798
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 226.64532
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 226.70932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 226.87997
+    laneIndex: 3
+    duration: 0.27734375
+  - timeInSeconds: 227.0933
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 227.24266
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 227.37065
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 227.456
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 227.56265
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 227.69066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 227.81866
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 227.94664
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 228.01065
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 228.13866
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 228.24533
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 228.41599
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 228.62932
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 228.82132
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 228.97066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 229.07733
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 229.18399
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 229.29066
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 229.43997
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 229.52533
+    laneIndex: 3
+    duration: 0.25598145
+  - timeInSeconds: 229.73866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 230.03732
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 231.93599
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 233.38664
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 234.98665
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 235.47733
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 235.77599
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 235.98932
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 236.33066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 236.54399
+    laneIndex: 0
+    duration: 0.40533447
+  - timeInSeconds: 237.16266
+    laneIndex: 3
+    duration: 0.42666626
+  - timeInSeconds: 237.71733
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 237.80266
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 238.01599
+    laneIndex: 4
+    duration: 0.5333252
+  - timeInSeconds: 238.57066
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 238.74132
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 239.06131
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 239.27464
+    laneIndex: 4
+    duration: 0.32000732
+  - timeInSeconds: 239.5733
+    laneIndex: 1
+    duration: 0.277359
+  - timeInSeconds: 239.76534
+    laneIndex: 3
+    duration: 0.29866028
+  - timeInSeconds: 240.064
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 240.27733
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 240.40533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 240.57599
+    laneIndex: 0
+    duration: 0.7466583
+  - timeInSeconds: 240.81065
+    laneIndex: 3
+    duration: 0.59732056
+  - timeInSeconds: 241.62132
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 246.27199
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 246.39998
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 246.50664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 246.67732
+    laneIndex: 0
+    duration: 0.38398743
+  - timeInSeconds: 247.03998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 247.14664
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 247.35997
+    laneIndex: 0
+    duration: 0.2986908
+  - timeInSeconds: 247.67998
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 247.78665
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 247.99998
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 248.17065
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 248.29866
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 248.44798
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 248.53331
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 248.63998
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 248.76797
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 248.95998
+    laneIndex: 0
+    duration: 0.25601196
+  - timeInSeconds: 249.27998
+    laneIndex: 3
+    duration: 0.2559967
+  - timeInSeconds: 249.59998
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 249.74931
+    laneIndex: 3
+    duration: 0.25601196
+  - timeInSeconds: 250.15465
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 250.34665
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 250.51732
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 250.68799
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 250.90132
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 251.11465
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 251.19998
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 251.30664
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 251.71199
+    laneIndex: 2
+    duration: 0.49066162
+  - timeInSeconds: 251.49866
+    laneIndex: 0
+    duration: 1.0453339
+  - timeInSeconds: 255.10399
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 256.63998
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 256.98132
+    laneIndex: 1
+    duration: 0.63998413
+  - timeInSeconds: 257.59998
+    laneIndex: 4
+    duration: 0.32000732
+  - timeInSeconds: 257.9413
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 258.15466
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 258.28265
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 258.51733
+    laneIndex: 1
+    duration: 0.25598145
+  - timeInSeconds: 258.85867
+    laneIndex: 4
+    duration: 0.27731323
+  - timeInSeconds: 259.11465
+    laneIndex: 0
+    duration: 0.25601196
+  - timeInSeconds: 259.392
+    laneIndex: 1
+    duration: 0.40533447
+  - timeInSeconds: 259.75464
+    laneIndex: 0
+    duration: 0.32000732
+  - timeInSeconds: 260.0533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 260.20267
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 260.416
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 260.54398
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 260.6933
+    laneIndex: 4
+    duration: 0.25601196
+  - timeInSeconds: 260.90665
+    laneIndex: 3
+    duration: 0.27734375
+  - timeInSeconds: 261.20532
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 261.37598
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 261.61066
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 261.75998
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 261.88797
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 262.05865
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 262.7413
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 262.42133
+    laneIndex: 1
+    duration: 1.1093445
+  - timeInSeconds: 263.8293
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 267.56265
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 267.86133
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 268.01065
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 268.07465
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 268.24533
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 268.416
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 268.47998
+    laneIndex: 4
+    duration: 0.25601196
+  - timeInSeconds: 268.71466
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 268.8853
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 269.03464
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 269.184
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 269.41867
+    laneIndex: 1
+    duration: 0.25598145
+  - timeInSeconds: 269.52533
+    laneIndex: 4
+    duration: 0.3840027
+  - timeInSeconds: 269.88797
+    laneIndex: 1
+    duration: 0.40533447
+  - timeInSeconds: 270.272
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 270.464
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 270.592
+    laneIndex: 4
+    duration: 0.25598145
+  - timeInSeconds: 270.80533
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 270.912
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 270.9973
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 271.16797
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 271.31732
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 271.5093
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 271.59464
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 271.80798
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 271.99997
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 272.08533
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 272.23465
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 272.384
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 272.46933
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 272.61865
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 272.832
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 272.98132
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 273.152
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 273.3013
+    laneIndex: 4
+    duration: 0.5546875
+  - timeInSeconds: 275.24265
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 278.464
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 278.76266
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 278.912
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 279.12534
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 279.21066
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 279.38132
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 279.38132
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 279.46664
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 279.65866
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 279.80798
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 279.95734
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 280.17065
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 280.3413
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 280.46933
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 280.53333
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 280.72534
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 280.81067
+    laneIndex: 3
+    duration: 0.29864502
+  - timeInSeconds: 281.06665
+    laneIndex: 4
+    duration: 0.27734375
+  - timeInSeconds: 281.344
+    laneIndex: 2
+    duration: 0
+  - timeInSeconds: 281.408
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 281.59998
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 281.856
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 281.91998
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 282.09067
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 282.28265
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 282.3893
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 282.4533
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 282.60266
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 282.70932
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 282.8373
+    laneIndex: 4
+    duration: 0.42666626
+  - timeInSeconds: 283.2213
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 283.392
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 283.54132
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 283.6693
+    laneIndex: 3
+    duration: 0
+  - timeInSeconds: 283.83997
+    laneIndex: 0
+    duration: 0
+  - timeInSeconds: 284.01065
+    laneIndex: 1
+    duration: 0
+  - timeInSeconds: 284.13867
+    laneIndex: 4
+    duration: 0
+  - timeInSeconds: 284.20267
+    laneIndex: 1
+    duration: 0.44799805
+  - timeInSeconds: 284.39465
+    laneIndex: 2
+    duration: 0.27734375
   songStartTime: 0
   songEndTime: 290
 --- !u!4 &2098182742
