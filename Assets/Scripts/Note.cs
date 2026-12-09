@@ -2,24 +2,28 @@ using UnityEngine;
 
 public class Note : MonoBehaviour
 {
+    [Tooltip("Velocidad de caída en unidades por segundo (asignada por NoteSpawner o usada por defecto).")]
     public float speed = 5f;
+
+    private HoldNote holdNote;
+
+    void Awake()
+    {
+        holdNote = GetComponent<HoldNote>();
+    }
 
     void Update()
     {
-        float currentSpeed = speed;
+        transform.position += Vector3.down * speed * Time.deltaTime;
 
-        // Si este prefab es la flecha amarilla (arrows_4), le duplicamos la velocidad a la fuerza
-        if (gameObject.name.Contains("arrows_4"))
-        {
-            currentSpeed = speed * 2f;
-        }
-
-        transform.position += Vector3.down * currentSpeed * Time.deltaTime;
-
-        // Si la nota se pasa de largo sin ser tocada (Miss):
         if (transform.position.y < -7f)
         {
-            // --- REPRODUCIR AUDIO DE FALLO ---
+            // Si es nota larga y ya se está sosteniendo, LaneController controla el cierre/liberación
+            if (holdNote != null && holdNote.isHolding)
+            {
+                return;
+            }
+
             NoteSpawner spawner = Object.FindFirstObjectByType<NoteSpawner>();
             if (spawner != null)
             {
@@ -31,7 +35,6 @@ public class Note : MonoBehaviour
                 ScoreManager.Instance.RegisterMiss();
             }
 
-            // REUTILIZACIÓN OBLIGATORIA: En vez de Destroy, la apagamos para el Pool
             gameObject.SetActive(false);
         }
     }
