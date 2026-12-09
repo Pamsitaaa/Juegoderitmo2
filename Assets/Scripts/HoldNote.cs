@@ -51,6 +51,17 @@ public class HoldNote : MonoBehaviour
         }
     }
 
+    public void UpdateTailVisual()
+    {
+        if (tailTransform == null || duration <= 0.0001f) return;
+
+        float remainingRatio = Mathf.Clamp01(1f - (elapsedHold / duration));
+        float currentLength = (duration * GetEffectiveSpeed()) * remainingRatio;
+
+        tailTransform.localScale = initialTailScale + (tailScaleAxis * currentLength);
+        tailTransform.gameObject.SetActive(remainingRatio > 0.001f);
+    }
+
     public void ResetHoldState()
     {
         duration = 0f;
@@ -61,6 +72,7 @@ public class HoldNote : MonoBehaviour
         if (tailTransform != null)
         {
             tailTransform.localScale = initialTailScale;
+            tailTransform.gameObject.SetActive(true);
         }
     }
 }
