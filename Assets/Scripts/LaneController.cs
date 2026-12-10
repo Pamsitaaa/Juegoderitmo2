@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
 
 public class LaneController : MonoBehaviour
 {
@@ -14,6 +12,10 @@ public class LaneController : MonoBehaviour
 
     [Header("Margen de Hold")]
     public float releaseGraceTime = 0.06f;
+
+    [Header("Puntuación / Ghost Tap")]
+    [Tooltip("Si está activo, presionar la tecla sin notas en zona dispara RegisterGhostMiss().")]
+    public bool penalizeGhostTap = false;
 
     [Header("Efecto Neón al Presionar")]
     public SpriteRenderer targetSpriteRenderer;
@@ -46,12 +48,14 @@ public class LaneController : MonoBehaviour
         }
 
         normalScale = transform.localScale;
+        Debug.Log($"[NEON INIT] Carril {laneIndex} ({name}) | Key: {pcKey} | NormalSprite: {(normalSprite != null ? normalSprite.name : "NULL")} | NeonSprite: {(neonPressedSprite != null ? neonPressedSprite.name : "NULL")}");
     }
 
     void Update()
     {
         if (WasLaneKeyPressed())
         {
+            Debug.Log($"[INPUT DOWN] Carril {laneIndex} ({name}) con tecla {pcKey}");
             SetNeonState(true);
             PressLane();
         }
@@ -62,6 +66,7 @@ public class LaneController : MonoBehaviour
         }
         else if (WasLaneKeyReleased())
         {
+            Debug.Log($"[INPUT UP] Carril {laneIndex} ({name}) con tecla {pcKey}");
             SetNeonState(false);
             ReleaseHold();
         }
@@ -89,6 +94,12 @@ public class LaneController : MonoBehaviour
                 }
                 targetSpriteRenderer.color = normalColor;
             }
+
+            Debug.Log($"[NEON] Carril {laneIndex} -> active={active} | Sprite actual: {(targetSpriteRenderer.sprite != null ? targetSpriteRenderer.sprite.name : "NULL")} | Color: {targetSpriteRenderer.color}");
+        }
+        else
+        {
+            Debug.LogWarning($"[NEON] Carril {laneIndex} ({name}) no tiene targetSpriteRenderer asignado.");
         }
 
         transform.localScale = active ? normalScale * pressedScaleMultiplier : normalScale;
@@ -96,7 +107,6 @@ public class LaneController : MonoBehaviour
 
     void PressLane()
     {
-        // Limpia referencias nulas o inactivas antes de buscar nota
         for (int i = notesInZone.Count - 1; i >= 0; i--)
         {
             if (notesInZone[i] == null || !notesInZone[i].gameObject.activeInHierarchy)
@@ -105,10 +115,23 @@ public class LaneController : MonoBehaviour
             }
         }
 
-        if (notesInZone.Count == 0) return;
+        if (notesInZone.Count == 0)
+        {
+            if (penalizeGhostTap && ScoreManager.Instance != null)
+            {
+                ScoreManager.Instance.RegisterGhostMiss();
+            }
+            return;
+        }
 
         Note noteToHit = notesInZone[0];
         notesInZone.RemoveAt(0);
+
+        float distanceToTarget = Vector2.Distance(noteToHit.transform.position, transform.position);
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.EvaluateHit(distanceToTarget);
+        }
 
         SpawnHitParticles();
 
@@ -121,11 +144,11 @@ public class LaneController : MonoBehaviour
             activeHoldNote.elapsedHold = 0f;
             holdReleaseTimer = 0f;
             activeHoldNote.UpdateTailVisual();
-            Debug.Log($"[HOLD START] Carril {laneIndex} | Duración total: {hold.duration:F2}s | Umbral: {hold.completionThreshold:F2}");
+
+            Debug.Log($"[HOLD START] Carril {laneIndex} | Obj: {hold.name} | Duración: {hold.duration:F2}s | Tail: {(hold.tailTransform != null ? hold.tailTransform.name : "NULL")}");
             return;
         }
 
-        // Nota normal golpeada // <-- AJUSTA A TU LÓGICA DE SCORE SI LO NECESITAS
         noteToHit.gameObject.SetActive(false);
     }
 
@@ -143,6 +166,11 @@ public class LaneController : MonoBehaviour
             holdReleaseTimer = 0f;
             activeHoldNote.elapsedHold += Time.deltaTime;
             activeHoldNote.UpdateTailVisual();
+
+            if (activeHoldNote.tailTransform != null)
+            {
+                Debug.Log($"[HOLD TAIL] {activeHoldNote.name} | elapsed={activeHoldNote.elapsedHold:F2}/{activeHoldNote.duration:F2} | scale={activeHoldNote.tailTransform.localScale}");
+            }
 
             if (activeHoldNote.elapsedHold >= activeHoldNote.duration)
             {
@@ -163,6 +191,10 @@ public class LaneController : MonoBehaviour
                 else
                 {
                     Debug.LogWarning($"[HOLD MISS] Carril {laneIndex} | Soltaste en {activeHoldNote.elapsedHold:F2}s y necesitaba {requiredTime:F2}s (Duración: {activeHoldNote.duration:F2}s)");
+                    if (ScoreManager.Instance != null)
+                    {
+                        ScoreManager.Instance.RegisterMiss();
+                    }
                     activeHoldNote.gameObject.SetActive(false);
                 }
 
@@ -187,6 +219,10 @@ public class LaneController : MonoBehaviour
         else
         {
             Debug.LogWarning($"[HOLD MISS] Carril {laneIndex} | Soltaste en {activeHoldNote.elapsedHold:F2}s y necesitaba {requiredTime:F2}s (Duración: {activeHoldNote.duration:F2}s)");
+            if (ScoreManager.Instance != null)
+            {
+                ScoreManager.Instance.RegisterMiss();
+            }
             activeHoldNote.gameObject.SetActive(false);
         }
 
@@ -198,6 +234,12 @@ public class LaneController : MonoBehaviour
     {
         if (hold == null) return;
         hold.isHolding = false;
+
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.EvaluateHit(0f);
+        }
+
         hold.gameObject.SetActive(false);
     }
 

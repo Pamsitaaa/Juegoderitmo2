@@ -18,7 +18,6 @@ public class Note : MonoBehaviour
 
         if (transform.position.y < -7f)
         {
-            // Si es nota larga y ya se está sosteniendo, LaneController controla el cierre/liberación
             if (holdNote != null && holdNote.isHolding)
             {
                 return;

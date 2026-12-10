@@ -2647,11 +2647,11 @@ MonoBehaviour:
   - {fileID: 1385081369}
   - {fileID: 1494401798}
   receptorPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1072715179}
+  - {fileID: 1323057817}
+  - {fileID: 1326753042}
+  - {fileID: 640972470}
+  - {fileID: 1371800379}
   lanes: []
   fallbackKeys: 6100000073000000200000006b0000006c000000
   sfxSource: {fileID: 2098182743}
