@@ -2661,7 +2661,7 @@ MonoBehaviour:
   fallbackKeys: 6100000073000000200000006b0000006c000000
   sfxSource: {fileID: 2098182743}
   failSound: {fileID: 8300000, guid: 807c6a4a671297343b0b16f4d10ec2e5, type: 3}
-  isRecording: 1
+  isRecording: 0
   minHoldDuration: 0.25
   songNotes:
   - timeInSeconds: 13.354649
