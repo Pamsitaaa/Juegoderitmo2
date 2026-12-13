@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c1873e428fbed489dc47c84fd2e263, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaneController
-  hitParticlesPrefab: {fileID: 7255837346024926634, guid: 73894604cd290dd41b66be878a8d8780, type: 3}
+  hitParticlesPrefab: {fileID: 0}
   laneIndex: 1
   pcKey: 115
   releaseGraceTime: 0.06
@@ -803,7 +803,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c1873e428fbed489dc47c84fd2e263, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaneController
-  hitParticlesPrefab: {fileID: 7255837346024926634, guid: 73894604cd290dd41b66be878a8d8780, type: 3}
+  hitParticlesPrefab: {fileID: 0}
   laneIndex: 3
   pcKey: 107
   releaseGraceTime: 0.06
@@ -991,7 +991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c1873e428fbed489dc47c84fd2e263, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaneController
-  hitParticlesPrefab: {fileID: 7255837346024926634, guid: 73894604cd290dd41b66be878a8d8780, type: 3}
+  hitParticlesPrefab: {fileID: 0}
   laneIndex: 4
   pcKey: 108
   releaseGraceTime: 0.06
@@ -1224,14 +1224,14 @@ MonoBehaviour:
   - {fileID: 4985179788099432549, guid: 5e641a42f7436774faf298c2b518f9a6, type: 3}
   - {fileID: 6935837422231972852, guid: c8d45fd2a1c2502498919b70e5f57f1f, type: 3}
   - {fileID: 1866024476325128519, guid: 6e22bd4510082cd4b91bd7090e35e53b, type: 3}
-  poolSizePerPrefab: 15
+  poolSizePerPrefab: 80
   longNotePrefabs:
   - {fileID: 6859165600444853388, guid: 561f91c140c757746b8a451beaff98a2, type: 3}
   - {fileID: 6859165600444853388, guid: 414d023dd2d443e43985a7e94b60fd97, type: 3}
   - {fileID: 4985179788099432549, guid: cb38f9fd272d73a43b43eb1aa87db1d6, type: 3}
   - {fileID: 6935837422231972852, guid: 50fe78f8604cb5748b8159f8d3c6e47e, type: 3}
   - {fileID: 1866024476325128519, guid: 25d2a9da0c9496f4c90f8d63d7372211, type: 3}
-  longPoolSizePerPrefab: 8
+  longPoolSizePerPrefab: 40
   allowDynamicExpansion: 1
   poolContainer: {fileID: 0}
 --- !u!4 &787136617
@@ -1722,7 +1722,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c1873e428fbed489dc47c84fd2e263, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaneController
-  hitParticlesPrefab: {fileID: 7255837346024926634, guid: 73894604cd290dd41b66be878a8d8780, type: 3}
+  hitParticlesPrefab: {fileID: 0}
   laneIndex: 0
   pcKey: 97
   releaseGraceTime: 0.06
@@ -2039,7 +2039,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c1873e428fbed489dc47c84fd2e263, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaneController
-  hitParticlesPrefab: {fileID: 7255837346024926634, guid: 73894604cd290dd41b66be878a8d8780, type: 3}
+  hitParticlesPrefab: {fileID: 0}
   laneIndex: 2
   pcKey: 32
   releaseGraceTime: 0.06
@@ -2750,11 +2750,11 @@ MonoBehaviour:
   - {fileID: 1385081369}
   - {fileID: 1494401798}
   receptorPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1143717187}
+  - {fileID: 160938127}
+  - {fileID: 1379572931}
+  - {fileID: 577286674}
+  - {fileID: 605891980}
   lanes: []
   fallbackKeys: 6100000073000000200000006b0000006c000000
   sfxSource: {fileID: 0}
