@@ -1,112 +1,117 @@
 using UnityEngine;
 using UnityEngine.UI;
-using Monou;
-using UnityEngine.SceneManagement;
 
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance;
 
-    [Header("Estadísticas de Juego")]
-    public int score = 0;
-    public int combo = 0;
-    public int multiplier = 1;
-    public int missCount = 0;
-
-    [Header("Referencia de Texto (UI Clásico)")]
-    public Text ratingText;
+    [Header("UI Texts (Legacy UI Text)")]
     public Text scoreText;
+    public Text comboText;
+    public Text missesText;
+    public Text ratingText;
+
+    public string scorePrefix = "Score: ";
+    public string missesPrefix = "Misses: ";
+
+    [Header("Hit Windows & Points")]
+    public float crushingDistance = 0.2f;
+    public float chunkyDistance = 0.4f;
+
+    public int crushingPoints = 1000;
+    public int chunkyPoints = 700;
+    public int almostPoints = 300;
+
+    public Color missColor = new Color(1f, 0.08f, 0.28f);
+
+    private int score = 0;
+    private int combo = 0;
+    private int missesCount = 0;
+    private string currentRating = "";
+    private Color currentRatingColor = Color.white;
 
     void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        UpdateAllUI();
     }
 
     public void EvaluateHit(float distanceToTarget)
     {
-        if (distanceToTarget < 0.2f)
+        if (distanceToTarget < crushingDistance)
         {
             // Rosa Neón brillante y saturado
-            RegisterHit(1000, "CRUSHING IT!", new Color(1f, 0.07f, 0.57f));
+            RegisterHit(crushingPoints, "CRUSHING IT!", new Color(1f, 0.07f, 0.57f));
         }
-        else if (distanceToTarget < 0.4f)
+        else if (distanceToTarget < chunkyDistance)
         {
             // Azul Cian Neón
-            RegisterHit(700, "CHUNKY!", new Color(0f, 1f, 1f));
+            RegisterHit(chunkyPoints, "CHUNKY!", new Color(0f, 1f, 1f));
         }
         else
         {
             // Amarillo Neón eléctrico
-            RegisterHit(300, "ALMOST...", new Color(0.9f, 1f, 0f));
+            RegisterHit(almostPoints, "ALMOST...", new Color(0.9f, 1f, 0f));
         }
     }
 
-    void RegisterHit(int basePoints, string ratingMessage, Color ratingColor)
+    public void RegisterHit(int points, string ratingLabel, Color ratingColor)
     {
         combo++;
-        UpdateMultiplier();
-
-        int earnedPoints = basePoints * multiplier;
-        score += earnedPoints;
-
-        ShowRating(ratingMessage, ratingColor);
+        score += points;
+        currentRating = ratingLabel;
+        currentRatingColor = ratingColor;
+        UpdateAllUI();
     }
 
-    // Cuando dejas pasar una nota (Miss) -> Ahora dice MISFIRE! en Neón
     public void RegisterMiss()
     {
+        missesCount++;
         combo = 0;
-        multiplier = 1;
-        missCount++;
-
-        score -= 500;
-        if (score < 0) score = 0;
-
-        // Rojo Sangre Neón súper agresivo para el Miss
-        ShowRating("MISFIRE!", new Color(1f, 0.05f, 0.1f));
-        UpdateUIOnly();
+        currentRating = "MISSFIRE!";
+        currentRatingColor = missColor;
+        UpdateAllUI();
     }
 
-    // Cuando presionas la tecla por error sin ninguna nota (Ghost Tap)
     public void RegisterGhostMiss()
     {
+        missesCount++;
         combo = 0;
-        multiplier = 1;
-        score -= 200;
-        if (score < 0) score = 0;
-
-        // Naranja Neón brillante
-        ShowRating("GHOST!", new Color(1f, 0.4f, 0f));
-        UpdateUIOnly();
+        currentRating = "MISSFIRE!";
+        currentRatingColor = missColor;
+        UpdateAllUI();
     }
 
-    void UpdateMultiplier()
+    public void UpdateAllUI()
     {
-        if (combo >= 50) multiplier = 8;
-        else if (combo >= 25) multiplier = 4;
-        else if (combo >= 10) multiplier = 2;
-        else multiplier = 1;
-    }
-
-    void ShowRating(string message, Color color)
-    {
-        if (ratingText != null)
-        {
-            ratingText.text = message;
-            ratingText.color = color;
-        }
-
-        UpdateUIOnly();
-    }
-
-    void UpdateUIOnly()
-    {
-        score += 1;
-        GameScraper.Advance(score);
         if (scoreText != null)
         {
-            scoreText.text = "SCORE: " + score;
+            scoreText.text = scorePrefix + score;
+        }
+
+        if (comboText != null)
+        {
+            comboText.text = combo > 0 ? $"x{combo}" : "";
+        }
+
+        if (missesText != null)
+        {
+            missesText.text = missesPrefix + missesCount;
+        }
+
+        if (ratingText != null)
+        {
+            ratingText.text = currentRating;
+            ratingText.color = currentRatingColor;
         }
     }
 }
