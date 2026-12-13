@@ -10,7 +10,7 @@ public class HoldNote : MonoBehaviour
     [Header("Reglas de Hold")]
     [Tooltip("Porcentaje mínimo de duración que debe sostenerse para contar como completada.")]
     [Range(0.1f, 1f)]
-    public float completionThreshold = 0.85f;
+    public float completionThreshold = 0.65f;
 
     [HideInInspector] public float duration = 0f;
     [HideInInspector] public float elapsedHold = 0f;
@@ -18,6 +18,8 @@ public class HoldNote : MonoBehaviour
     [HideInInspector] public bool startedHit = false;
 
     private Vector3 initialTailScale;
+    private Vector3 initialTailLocalPos;
+    private float initialTailLength = 1f;
     private Note noteMovement;
 
     void Awake()
@@ -26,6 +28,15 @@ public class HoldNote : MonoBehaviour
         if (tailTransform != null)
         {
             initialTailScale = tailTransform.localScale;
+            initialTailLocalPos = tailTransform.localPosition;
+
+            float axisLen = tailScaleAxis.magnitude;
+            if (axisLen > 0.0001f)
+            {
+                Vector3 normAxis = tailScaleAxis / axisLen;
+                float currentAlongAxis = Mathf.Abs(Vector3.Dot(initialTailScale, normAxis));
+                initialTailLength = currentAlongAxis > 0.0001f ? currentAlongAxis : 1f;
+            }
         }
     }
 
@@ -45,8 +56,10 @@ public class HoldNote : MonoBehaviour
 
         if (tailTransform != null)
         {
-            float length = duration * GetEffectiveSpeed();
-            tailTransform.localScale = initialTailScale + (tailScaleAxis * length);
+            float targetLength = Mathf.Max(0.01f, duration * GetEffectiveSpeed());
+            initialTailLength = targetLength;
+            tailTransform.localPosition = initialTailLocalPos;
+            ApplyTailScale(1f);
             tailTransform.gameObject.SetActive(duration > 0.01f);
         }
     }
@@ -56,10 +69,28 @@ public class HoldNote : MonoBehaviour
         if (tailTransform == null || duration <= 0.0001f) return;
 
         float remainingRatio = Mathf.Clamp01(1f - (elapsedHold / duration));
-        float currentLength = (duration * GetEffectiveSpeed()) * remainingRatio;
-
-        tailTransform.localScale = initialTailScale + (tailScaleAxis * currentLength);
+        tailTransform.localPosition = initialTailLocalPos;
+        ApplyTailScale(remainingRatio);
         tailTransform.gameObject.SetActive(remainingRatio > 0.001f);
+    }
+
+    private void ApplyTailScale(float ratio)
+    {
+        if (tailTransform == null) return;
+
+        Vector3 scale = initialTailScale;
+        float newLength = initialTailLength * ratio;
+
+        if (Mathf.Abs(tailScaleAxis.x) > 0.0001f)
+            scale.x = newLength * Mathf.Sign(tailScaleAxis.x);
+
+        if (Mathf.Abs(tailScaleAxis.y) > 0.0001f)
+            scale.y = newLength * Mathf.Sign(tailScaleAxis.y);
+
+        if (Mathf.Abs(tailScaleAxis.z) > 0.0001f)
+            scale.z = newLength * Mathf.Sign(tailScaleAxis.z);
+
+        tailTransform.localScale = scale;
     }
 
     public void ResetHoldState()
@@ -72,6 +103,7 @@ public class HoldNote : MonoBehaviour
         if (tailTransform != null)
         {
             tailTransform.localScale = initialTailScale;
+            tailTransform.localPosition = initialTailLocalPos;
             tailTransform.gameObject.SetActive(true);
         }
     }

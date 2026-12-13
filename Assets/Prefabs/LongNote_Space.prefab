@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1204348795470472992}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.9999999, w: -0.00063793315}
-  m_LocalPosition: {x: -0.014, y: 1.431, z: 0}
+  m_LocalPosition: {x: -0.014, y: 0.838, z: 0}
   m_LocalScale: {x: 0.41454726, y: 0.4145519, z: 0.52853}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -358,6 +358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Note
   speed: 5
+  missYThreshold: -7
 --- !u!50 &-5998899234515547457
 Rigidbody2D:
   serializedVersion: 5

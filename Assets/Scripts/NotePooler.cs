@@ -3,31 +3,38 @@ using UnityEngine;
 
 public class NotePooler : MonoBehaviour
 {
-    public static NotePooler Instance;
+    public static NotePooler Instance { get; private set; }
 
     [Header("Pool Notas Normales")]
-    public GameObject[] notePrefabs;       // Tus 5 prefabs normales por carril
-    public int poolSizePerPrefab = 15;
+    public GameObject[] notePrefabs;
+    public int poolSizePerPrefab = 40;
 
     [Header("Pool Notas Largas (Hold)")]
-    public GameObject[] longNotePrefabs;   // Tus 5 prefabs de nota larga por carril
-    public int longPoolSizePerPrefab = 8;
+    public GameObject[] longNotePrefabs;
+    public int longPoolSizePerPrefab = 20;
+
+    [Header("Opciones de Pool")]
+    public bool allowDynamicExpansion = true;
+    public Transform poolContainer;
 
     private readonly List<List<GameObject>> pooledNotesLists = new List<List<GameObject>>();
     private readonly List<List<GameObject>> pooledLongNotesLists = new List<List<GameObject>>();
 
     void Awake()
     {
-        if (Instance == null) Instance = this;
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
-    }
 
-    void Start()
-    {
+        Instance = this;
+
+        if (poolContainer == null)
+        {
+            poolContainer = transform;
+        }
+
         BuildPool(notePrefabs, poolSizePerPrefab, pooledNotesLists);
         BuildPool(longNotePrefabs, longPoolSizePerPrefab, pooledLongNotesLists);
     }
@@ -37,22 +44,30 @@ public class NotePooler : MonoBehaviour
         targetLists.Clear();
         if (prefabs == null) return;
 
+        int safeSize = Mathf.Max(0, sizePerPrefab);
+
         for (int i = 0; i < prefabs.Length; i++)
         {
-            List<GameObject> pool = new List<GameObject>();
+            List<GameObject> pool = new List<GameObject>(safeSize);
 
             if (prefabs[i] != null)
             {
-                for (int j = 0; j < sizePerPrefab; j++)
+                for (int j = 0; j < safeSize; j++)
                 {
-                    GameObject obj = Instantiate(prefabs[i]);
-                    obj.SetActive(false);
-                    pool.Add(obj);
+                    pool.Add(CreatePooledInstance(prefabs[i], i));
                 }
             }
 
             targetLists.Add(pool);
         }
+    }
+
+    GameObject CreatePooledInstance(GameObject prefab, int laneIndex)
+    {
+        GameObject obj = Instantiate(prefab, poolContainer);
+        obj.name = $"{prefab.name}_Pool_L{laneIndex}";
+        obj.SetActive(false);
+        return obj;
     }
 
     public GameObject GetPooledNote(int prefabIndex)
@@ -63,6 +78,14 @@ public class NotePooler : MonoBehaviour
     public GameObject GetPooledLongNote(int prefabIndex)
     {
         return GetFromPool(prefabIndex, longNotePrefabs, pooledLongNotesLists);
+    }
+
+    public void ReturnToPool(GameObject noteObj)
+    {
+        if (noteObj == null) return;
+
+        PreparePooledNote(noteObj);
+        noteObj.SetActive(false);
     }
 
     GameObject GetFromPool(
@@ -84,10 +107,10 @@ public class NotePooler : MonoBehaviour
             }
         }
 
-        if (sourcePrefabs[prefabIndex] == null) return null;
+        if (!allowDynamicExpansion || sourcePrefabs[prefabIndex] == null)
+            return null;
 
-        GameObject extraObj = Instantiate(sourcePrefabs[prefabIndex]);
-        extraObj.SetActive(false);
+        GameObject extraObj = CreatePooledInstance(sourcePrefabs[prefabIndex], prefabIndex);
         PreparePooledNote(extraObj);
         pool.Add(extraObj);
         return extraObj;

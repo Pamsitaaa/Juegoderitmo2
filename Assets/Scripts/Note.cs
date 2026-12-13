@@ -2,31 +2,46 @@ using UnityEngine;
 
 public class Note : MonoBehaviour
 {
-    [Tooltip("Velocidad de caída en unidades por segundo (asignada por NoteSpawner o usada por defecto).")]
+    [Tooltip("Velocidad de caída en unidades por segundo.")]
     public float speed = 5f;
+    public float missYThreshold = -7f;
 
     private HoldNote holdNote;
+    private NoteSpawner cachedSpawner;
+    private bool alreadyMissed = false;
 
     void Awake()
     {
         holdNote = GetComponent<HoldNote>();
+        cachedSpawner = Object.FindFirstObjectByType<NoteSpawner>();
+    }
+
+    void OnEnable()
+    {
+        alreadyMissed = false;
     }
 
     void Update()
     {
+        if (holdNote != null && holdNote.isHolding)
+        {
+            return;
+        }
+
         transform.position += Vector3.down * speed * Time.deltaTime;
 
-        if (transform.position.y < -7f)
+        if (!alreadyMissed && transform.position.y < missYThreshold)
         {
-            if (holdNote != null && holdNote.isHolding)
+            alreadyMissed = true;
+
+            if (cachedSpawner == null)
             {
-                return;
+                cachedSpawner = Object.FindFirstObjectByType<NoteSpawner>();
             }
 
-            NoteSpawner spawner = Object.FindFirstObjectByType<NoteSpawner>();
-            if (spawner != null)
+            if (cachedSpawner != null)
             {
-                spawner.PlayFailSound();
+                cachedSpawner.PlayFailSound();
             }
 
             if (ScoreManager.Instance != null)

@@ -655,6 +655,7 @@ MonoBehaviour:
   penalizeGhostTap: 0
   targetSpriteRenderer: {fileID: 4200394652493979864, guid: c8d45fd2a1c2502498919b70e5f57f1f, type: 3}
   neonPressedSprite: {fileID: -6977363448291370173, guid: 811951ac31148914a8bc21b283299074, type: 3}
+  hitFlashDuration: 0.5
   neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
   pressedScaleMultiplier: 1.12
 --- !u!61 &640972473
@@ -687,7 +688,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1299,6 +1300,7 @@ MonoBehaviour:
   penalizeGhostTap: 0
   targetSpriteRenderer: {fileID: 7162653104321984416, guid: 907ccd3f63f9623489fb0f9a0a0d07a5, type: 3}
   neonPressedSprite: {fileID: 1228673380224785806, guid: 811951ac31148914a8bc21b283299074, type: 3}
+  hitFlashDuration: 0.56
   neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
   pressedScaleMultiplier: 1.12
 --- !u!61 &1072715182
@@ -1331,7 +1333,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1653,6 +1655,7 @@ MonoBehaviour:
   penalizeGhostTap: 0
   targetSpriteRenderer: {fileID: 7162653104321984416, guid: 05b91d84e5807a14494697af0cebfb3b, type: 3}
   neonPressedSprite: {fileID: 8218438834014144239, guid: 811951ac31148914a8bc21b283299074, type: 3}
+  hitFlashDuration: 0.5
   neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
   pressedScaleMultiplier: 1.12
 --- !u!61 &1323057820
@@ -1685,7 +1688,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1841,6 +1844,7 @@ MonoBehaviour:
   penalizeGhostTap: 0
   targetSpriteRenderer: {fileID: 1023511555357948781, guid: 5e641a42f7436774faf298c2b518f9a6, type: 3}
   neonPressedSprite: {fileID: 0}
+  hitFlashDuration: 0.5
   neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
   pressedScaleMultiplier: 1.12
 --- !u!61 &1326753045
@@ -1873,7 +1877,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -2029,6 +2033,7 @@ MonoBehaviour:
   penalizeGhostTap: 0
   targetSpriteRenderer: {fileID: 5833352043398029454, guid: 6e22bd4510082cd4b91bd7090e35e53b, type: 3}
   neonPressedSprite: {fileID: 8399754729226070378, guid: 811951ac31148914a8bc21b283299074, type: 3}
+  hitFlashDuration: 0.5
   neonColor: {r: 1.9, g: 1.9, b: 2.4, a: 1}
   pressedScaleMultiplier: 1.12
 --- !u!61 &1371800382
@@ -2061,7 +2066,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

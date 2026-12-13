@@ -38,7 +38,6 @@ public class NoteSpawner : MonoBehaviour
     public Transform[] receptorPoints;
 
     [Header("Teclas / Carriles Configurables")]
-    [Tooltip("Arrastra aquí tus LaneController. Si lo dejas vacío, se usarán Fallback Keys.")]
     public LaneController[] lanes;
     public KeyCode[] fallbackKeys = new KeyCode[]
     {
@@ -54,7 +53,7 @@ public class NoteSpawner : MonoBehaviour
     public AudioClip failSound;
 
     [Header("Modo Editor / Grabación")]
-    public bool isRecording = true;
+    public bool isRecording = false;
 
     [Tooltip("Tiempo mínimo (en segundos) de sujeción para grabar como nota larga.")]
     public float minHoldDuration = 0.25f;
@@ -63,17 +62,29 @@ public class NoteSpawner : MonoBehaviour
     public List<NoteTiming> songNotes = new List<NoteTiming>();
 
     private int nextIndex = 0;
-    private bool songStarted = false;
-    private bool chartSorted = false;
-
+    private float cachedReferenceDistance = -1f;
     private readonly Dictionary<int, float> activeHoldStartTimes = new Dictionary<int, float>();
+
+    void Start()
+    {
+        PrepareChart();
+    }
 
     void OnEnable()
     {
         nextIndex = 0;
-        songStarted = false;
-        chartSorted = false;
+        cachedReferenceDistance = -1f;
         activeHoldStartTimes.Clear();
+        PrepareChart();
+    }
+
+    public void PrepareChart()
+    {
+        if (songNotes != null && songNotes.Count > 1)
+        {
+            songNotes.Sort((a, b) => a.timeInSeconds.CompareTo(b.timeInSeconds));
+        }
+        nextIndex = 0;
     }
 
     void Update()
@@ -82,40 +93,30 @@ public class NoteSpawner : MonoBehaviour
 
         if (isRecording)
         {
-            if (!songStarted)
-            {
-                songStarted = true;
-                Debug.Log("--- ¡GRABACIÓN INICIADA AL RITMO DE LA MÚSICA! ---");
-            }
-
             DetectRecordingInputs();
         }
         else
         {
-            if (!chartSorted)
-            {
-                songNotes.Sort((a, b) => a.timeInSeconds.CompareTo(b.timeInSeconds));
-                chartSorted = true;
-            }
-
             SpawnUpcomingNotes();
         }
     }
 
     void SpawnUpcomingNotes()
     {
+        if (songNotes == null || songNotes.Count == 0) return;
+
         float currentSongTime = musicSource.time;
         float safeApproach = Mathf.Max(0.05f, approachTime);
+        float maxDist = uniformScrollSpeed ? GetReferenceDistance() : 0f;
 
         while (nextIndex < songNotes.Count)
         {
             NoteTiming currentNote = songNotes[nextIndex];
-            float targetHitTime = currentNote.timeInSeconds + globalOffset;
-            float spawnTime = targetHitTime - safeApproach;
+            float spawnTime = (currentNote.timeInSeconds + globalOffset) - safeApproach;
 
             if (currentSongTime >= spawnTime)
             {
-                SpawnSpecificNote(currentNote.laneIndex, currentNote.duration, safeApproach);
+                SpawnSpecificNote(currentNote.laneIndex, currentNote.duration, safeApproach, maxDist);
                 nextIndex++;
             }
             else
@@ -136,8 +137,7 @@ public class NoteSpawner : MonoBehaviour
             if (WasLanePressedAt(i))
             {
                 activeHoldStartTimes[lane] = musicSource.time;
-                SpawnSpecificNote(lane, 0f, Mathf.Max(0.05f, approachTime));
-                Debug.Log($"[REC] Presionaste carril {lane} en {musicSource.time:F2}s");
+                SpawnSpecificNote(lane, 0f, Mathf.Max(0.05f, approachTime), GetReferenceDistance());
             }
 
             if (WasLaneReleasedAt(i) && activeHoldStartTimes.TryGetValue(lane, out float startTime))
@@ -147,10 +147,7 @@ public class NoteSpawner : MonoBehaviour
                 float finalDuration = held >= minHoldDuration ? held : 0f;
 
                 songNotes.Add(new NoteTiming(startTime, lane, finalDuration));
-                chartSorted = false;
                 activeHoldStartTimes.Remove(lane);
-
-                Debug.Log($"[REC] Soltaste carril {lane} | Sostenido: {held:F2}s | Guardada: {finalDuration:F2}s");
             }
         }
     }
@@ -245,6 +242,7 @@ public class NoteSpawner : MonoBehaviour
 
     float GetReferenceDistance()
     {
+        if (cachedReferenceDistance >= 0f) return cachedReferenceDistance;
         if (spawnPoints == null || receptorPoints == null) return 0f;
 
         int count = Mathf.Min(spawnPoints.Length, receptorPoints.Length);
@@ -259,10 +257,11 @@ public class NoteSpawner : MonoBehaviour
             }
         }
 
-        return maxDist;
+        cachedReferenceDistance = maxDist;
+        return cachedReferenceDistance;
     }
 
-    void SpawnSpecificNote(int lane, float duration, float effectiveApproachTime)
+    void SpawnSpecificNote(int lane, float duration, float effectiveApproachTime, float referenceMaxDist)
     {
         if (spawnPoints == null || NotePooler.Instance == null) return;
         if (lane < 0 || lane >= spawnPoints.Length) return;
@@ -291,7 +290,7 @@ public class NoteSpawner : MonoBehaviour
             if (noteComp != null && receptorPoints != null && lane < receptorPoints.Length && receptorPoints[lane] != null)
             {
                 float laneDistance = Mathf.Abs(targetSpawn.position.y - receptorPoints[lane].position.y);
-                float distanceToUse = uniformScrollSpeed ? Mathf.Max(laneDistance, GetReferenceDistance()) : laneDistance;
+                float distanceToUse = uniformScrollSpeed ? Mathf.Max(laneDistance, referenceMaxDist) : laneDistance;
                 noteComp.speed = distanceToUse / effectiveApproachTime;
             }
 
@@ -302,7 +301,6 @@ public class NoteSpawner : MonoBehaviour
                 else hold.ResetHoldState();
             }
 
-            Debug.Log($"[SPAWN] Carril {lane} | Obj: {newNote.name} | Speed: {(noteComp != null ? noteComp.speed : -1f):F2}");
             newNote.SetActive(true);
         }
     }
@@ -315,7 +313,7 @@ public class NoteSpawner : MonoBehaviour
         }
     }
 
-    [Header("Generador Automático por BPM (Pray 2.0)")]
+    [Header("Generador Automático por BPM")]
     public float songStartTime = 0f;
     public float songEndTime = 294f;
 
@@ -344,7 +342,6 @@ public class NoteSpawner : MonoBehaviour
             if (progress > 0.85f && currentBpm < 180f) currentBpm = 180f;
         }
 
-        chartSorted = false;
-        Debug.Log($"¡Patrón épico para Pray 2.0 generado con éxito! Total de notas: {songNotes.Count}");
+        PrepareChart();
     }
 }
